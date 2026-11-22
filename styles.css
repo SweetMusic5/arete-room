@@ -107,6 +107,12 @@ main { padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 28px); 
 .wk-part h4 { margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 1.1px; text-transform: uppercase; color: var(--plum-2); }
 .wk-part .lines { margin: 6px 0 4px; }
 .wk-asked_did h4 { color: var(--gold-ink); }
+/* "How's your week?" 1 to 5 (2026-11-21) */
+.week-check { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+.week-q { margin: 0; font-weight: 800; color: var(--plum); }
+.week-hint { margin: 2px 0 0; font-size: 15px; color: var(--mute); }
+.week-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 10px; }
+.week-row .btn.week-n { width: 100%; min-height: 48px; padding: 0; font-size: 18px; }
 .weekly-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
 .weekly-foot .signed { margin: 0; }
 .card.soft { background: var(--lilac-soft); border-color: #E3DAF0; }

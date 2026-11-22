@@ -261,7 +261,9 @@
     no_such_person: 'That person is no longer here.',
     too_long: 'That is a little long. Please shorten it.',
     look_closed: 'That one has gone out already, or it is back with Tiffany.',
-    note_not_found: 'That note is no longer here.'
+    note_not_found: 'That note is no longer here.',
+    week_closed: 'A new Weekly is up. Tap how your week is going there.',
+    bad_score: 'Pick a number from 1 to 5.'
   };
   function handleErr(e) {
     var code = (e && e.code) || 'error';
@@ -801,10 +803,29 @@
       '<div class="read-row">' + (ro ? '<button type="button" class="btn primary read-btn" disabled>' + speakInner('') + '</button>' : readBtn(weekly)) + '</div>' +
       weeklyParts(weekly) +
       (safeUrl(weekly.image_url) ? '<img class="post-img" src="' + esc(weekly.image_url) + '" alt="' + esc(weekly.title) + '" loading="lazy">' : '') +
+      weekCheckBlock(weekly, ro) +
       '<div class="weekly-foot"><p class="signed">Team Lavender\'s</p>' +
       (ro ? '<button type="button" class="btn icon-only heart" disabled aria-label="Love this">' + icon('heart') + '</button>'
           : '<button type="button" class="btn icon-only heart" data-act="tap" data-kind="heart" data-id="' + esc(weekly.id) + '" id="heart-' + esc(weekly.id) + '" aria-pressed="' + has(weekly, 'heart') + '" aria-label="Love this">' + icon('heart') + '</button>') +
       '</div></article>';
+  }
+
+  // "How's your week?" 1 to 5 (Tiffany 2026-11-21: no names, the average only when 5 or more tap).
+  // Each person sees only their own number; it can change all week. ro = leadership's Preview (not tappable).
+  function weekCheckBlock(w, ro) {
+    var id = ro ? 'preview' : esc(w.id), mine = ro ? null : (w.my_week == null ? null : +w.my_week);
+    var h = '<div class="week-check" role="group" aria-labelledby="wk-q-' + id + '" aria-describedby="wk-hint-' + id + '">' +
+      '<p class="week-q" id="wk-q-' + id + '">How\'s your week?</p>' +
+      '<p class="week-hint" id="wk-hint-' + id + '">Tap 1 (a rough week) to 5 (a great week). Only the team\'s average is shared, never who tapped what.</p>' +
+      '<div class="week-row">';
+    for (var n = 1; n <= 5; n++) {
+      var label = n + ' out of 5' + (n === 1 ? ', a rough week' : n === 5 ? ', a great week' : '');
+      h += ro ? '<button type="button" class="btn week-n" disabled aria-label="' + label + '">' + n + '</button>'
+        : '<button type="button" class="btn week-n" data-act="week" data-id="' + id + '" data-n="' + n + '" id="week-' + id + '-' + n + '" aria-pressed="' + (mine === n) + '" aria-label="' + label + '">' + n + '</button>';
+    }
+    h += '</div>';
+    if (mine) h += '<p class="done-note" role="status">Thank you. You can change it any time this week.</p>';
+    return h + '</div>';
   }
 
   // ----- Page 2: Talk to us -----
@@ -822,7 +843,7 @@
     return '<article class="card meetup" aria-labelledby="meet-' + esc(m.id) + '"><p class="kicker">' + icon('calendar', 'sm') + 'Team Lab Meetup</p>' +
       '<h3 id="meet-' + esc(m.id) + '">' + esc(fmtDay(m.starts_at) + ' · ' + fmtTime(m.starts_at)) + '</h3>' +
       (m.body ? '<p class="body-text">' + escLink(m.body) + '</p>' : '') +
-      '<p>Optional, come if you can.</p>' + rsvpBlock(m) +
+      '<p>We\'ll see you there.</p>' + rsvpBlock(m) +
       '<p class="signed">Team Lavender\'s</p></article>';
   }
   function pollCard(pl) {
@@ -1103,7 +1124,7 @@
   }
   function replyBox(n) {
     var t = S.lead.replyText[n.id] || '';
-    return '<div class="reply-box"><label class="lbl" for="replytext-' + n.id + '">Only ' + esc(firstName(n.from)) + ' will see this</label>' +
+    return '<div class="reply-box"><label class="lbl" for="replytext-' + n.id + '">' + esc(firstName(n.from)) + ' and the leaders who can see this note will see this</label>' +
       '<textarea id="replytext-' + n.id + '" class="short" data-reply="' + n.id + '" maxlength="500">' + esc(t) + '</textarea>' +
       '<div class="actions"><button type="button" class="btn small primary" data-act="reply-send" data-id="' + n.id + '" id="replysend-' + n.id + '">' + icon('send', 'sm') + '<span>Send</span></button>' +
       '<button type="button" class="btn small" data-act="reply-cancel" data-id="' + n.id + '" id="replycancel-' + n.id + '">Cancel</button></div></div>';
@@ -1134,6 +1155,14 @@
     var names = { heart: 'hearts', tried: 'tried it', rsvp_yes: 'coming', rsvp_no: "can't make it" };
     Object.keys(names).forEach(function (k) { if (c[k]) bits.push(c[k] + ' ' + names[k]); });
     return bits.length ? '<p class="counts">' + esc(bits.join(' · ')) + '</p>' : '';
+  }
+  // "How's your week?" on Tiffany's Posts: how many tapped, and the average only once 5 or more have (never names).
+  function weekLine(p) {
+    var w = p.week;
+    if (p.kind !== 'weekly' || p.status !== 'published' || !w || !w.count) return '';
+    var t = "How's your week: " + w.count + ' tapped';
+    t += w.average != null ? ' · average ' + Number(w.average).toFixed(1) + ' out of 5' : ' · the average shows once 5 have tapped';
+    return '<p class="counts week-sum" id="weeksum-' + esc(p.id) + '">' + esc(t) + '</p>';
   }
   function isApprover() { return !!(S.me && S.me.approver); }
   function canEdit() { return isApprover(); }
@@ -1212,7 +1241,7 @@
     else if (p.status === 'approved') status = 'Approved' + (p.approved_by ? ' by ' + p.approved_by : '') + ' · goes out ' + fmtShort(p.publish_at);
     else status = 'Out since ' + fmtShort(p.publish_at);
     var h = '<article class="card post-row"><span class="pill' + (p.kind === 'weekly' ? '' : ' plum') + '">' + esc(KIND_NAMES[p.kind] + (p.label ? ' · ' + p.label : '')) + '</span>' +
-      '<h4>' + esc(p.title) + '</h4><p class="meta">' + esc(status) + '</p>' + countsLine(p);
+      '<h4>' + esc(p.title) + '</h4><p class="meta">' + esc(status) + '</p>' + countsLine(p) + weekLine(p);
     if (p.status === 'leader_review') h += looksLine(p);
     h += postPreview(p);
     h += '<div class="actions">';
@@ -1540,6 +1569,20 @@
       cur.my_taps = r.my_taps; saveCache(); softRender();
     }, function (e) { (findPost(id) || p).my_taps = prev; softRender(); handleErr(e); });
   }
+  function doWeek(id, n) {
+    var p = findPost(id); if (!p || !(n >= 1 && n <= 5)) return;
+    var prev = p.my_week == null ? null : +p.my_week;
+    if (prev === n) return;                       // same number again: nothing to change (a double tap never clears it)
+    p.my_week = n; render();
+    var b = $('#week-' + id + '-' + n); if (b) b.focus({ preventScroll: true });
+    rpc('week_check', { p_token: S.token, p_post_id: id, p_score: n }).then(function (r) {
+      var cur = findPost(id) || p; cur.my_week = r.my_week; saveCache(); softRender();
+    }, function (e) {
+      (findPost(id) || p).my_week = prev; softRender();
+      if (e.code === 'week_closed') { lastRefresh = 0; refreshQuiet(); }
+      handleErr(e);
+    });
+  }
   function doVote(optId) {
     var pl = S.poll; if (!pl) return;
     var o = pl.options.filter(function (x) { return x.id === optId; })[0]; if (!o) return;
@@ -1694,6 +1737,7 @@
       case 'tab': setTab(el.getAttribute('data-tab')); break;
       case 'speak': speak(id); break;
       case 'tap': doTap(id, el.getAttribute('data-kind')); break;
+      case 'week': doWeek(id, +el.getAttribute('data-n')); break;
       case 'vote': doVote(id); break;
       case 'talk': toggleTalk(); break;
       case 'send-note': sendNote(); break;
@@ -1942,6 +1986,7 @@
     var db = store.get(DBKEY) || seed();
     if (!db.looks) db.looks = [];                     // demo data saved before "For your look"
     if (!db.replies) db.replies = [];                 // demo data saved before private replies (2026-11-18)
+    if (!db.weeks) db.weeks = [];                     // "How's your week?" 1 to 5 (2026-11-21): { post, person, score }
     function save() { store.set(DBKEY, db); }
     function err(code) { return Promise.reject(new ApiError(code)); }
     function person(id) { return db.people.filter(function (p) { return p.id === id; })[0]; }
@@ -1959,11 +2004,24 @@
     function myTaps(post, pid) { return db.taps.filter(function (t) { return t.post === post && t.person === pid; }).map(function (t) { return { kind: t.kind, value: null }; }); }
     function pub(p, pid) {
       return { id: p.id, kind: p.kind, label: p.label, title: p.title, body: p.body, heads_ups: p.heads_ups, reminders: p.reminders, asked_did: p.asked_did,
-        image_url: p.image_url, starts_at: p.starts_at, publish_at: p.publish_at, my_taps: myTaps(p.id, pid) };
+        image_url: p.image_url, starts_at: p.starts_at, publish_at: p.publish_at, my_taps: myTaps(p.id, pid),
+        my_week: p.kind === 'weekly' ? myWeek(p.id, pid) : null };
+    }
+    function myWeek(post, pid) { var w = db.weeks.filter(function (x) { return x.post === post && x.person === pid; })[0]; return w ? w.score : null; }
+    function weekSummary(post) {
+      var ws = db.weeks.filter(function (x) { return x.post === post; }), sum = 0;
+      ws.forEach(function (x) { sum += x.score; });
+      return { count: ws.length, average: ws.length >= 5 ? Math.round(sum / ws.length * 10) / 10 : null };
+    }
+    function currentWeekly() {
+      var now = Date.now();
+      return db.posts.filter(function (x) { return x.kind === 'weekly' && x.status === 'published' && new Date(x.publish_at).getTime() <= now; })
+        .sort(function (x, y) { return new Date(y.publish_at) - new Date(x.publish_at); })[0];
     }
     function lead(p) {
-      var o = pub(p, null); delete o.my_taps;
+      var o = pub(p, null); delete o.my_taps; delete o.my_week;
       o.status = p.status; o.created_at = p.created_at;
+      o.week = p.kind === 'weekly' ? weekSummary(p.id) : null;
       o.created_by = p.created_by ? person(p.created_by).name : null;
       o.approved_by = p.approved_by ? person(p.approved_by).name : null;
       o.counts = {}; db.taps.forEach(function (t) { if (t.post === p.id) o.counts[t.kind] = (o.counts[t.kind] || 0) + 1; });
@@ -2068,6 +2126,18 @@
         }
         return { post_id: post.id, my_taps: myTaps(post.id, me.id) };
       },
+      week_check: function (a) {
+        var me = who(a.p_token); publishDue();
+        var cur = currentWeekly(), n = a.p_score;
+        if (!cur || cur.id !== a.p_post_id) {
+          if (db.posts.some(function (x) { return x.id === a.p_post_id && x.kind === 'weekly' && x.status === 'published'; })) throw new ApiError('week_closed');
+          throw new ApiError('post_not_found');
+        }
+        if (n != null && !(n >= 1 && n <= 5 && Math.floor(n) === n)) throw new ApiError('bad_score');
+        db.weeks = db.weeks.filter(function (x) { return !(x.post === cur.id && x.person === me.id); });
+        if (n != null) db.weeks.push({ post: cur.id, person: me.id, score: n });
+        return { post_id: cur.id, my_week: myWeek(cur.id, me.id) };
+      },
       poll_vote: function (a) {
         var me = who(a.p_token);
         var pl = db.polls.filter(function (x) { return x.options.some(function (o) { return o.id === a.p_option_id; }); })[0];
@@ -2149,7 +2219,7 @@
       leader_for_look: function (a) {
         var me = leader(a.p_token), rank = { weekly: 0, why: 1, try: 2 };
         return db.posts.filter(function (x) { return x.status === 'leader_review'; }).sort(function (x, y) { return rank[x.kind] - rank[y.kind]; }).map(function (x) {
-          var o = pub(x, null); delete o.my_taps; o.status = x.status;
+          var o = pub(x, null); delete o.my_taps; delete o.my_week; o.status = x.status;
           var l = db.looks.filter(function (k) { return k.post === x.id && k.person === me.id; })[0];
           o.mine = l ? { looks_good: l.looks_good, thought: l.thought } : null;
           return o;
