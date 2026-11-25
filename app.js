@@ -834,10 +834,11 @@
     return S.posts.filter(function (p) { return p.kind === 'meetup' && p.starts_at && new Date(p.starts_at).getTime() > now - 6 * 3600e3; })
       .sort(function (a, b) { return new Date(a.starts_at) - new Date(b.starts_at); });
   }
+  // The meetup card offers "I'll be there" only (Tiffany 2026-11-23: no "Can't make it" button, "I'm not even giving them that option").
   function rsvpBlock(p) {
-    var yes = has(p, 'rsvp_yes'), no = has(p, 'rsvp_no');
-    return '<div class="choice-row">' + tapBtn(p, 'rsvp_yes', "I'll be there") + tapBtn(p, 'rsvp_no', "Can't make it") + '</div>' +
-      (yes ? '<p class="done-note">Wonderful. See you there.</p>' : no ? '<p class="done-note">Thank you for letting us know.</p>' : '');
+    var yes = has(p, 'rsvp_yes');
+    return '<div class="choice-row">' + tapBtn(p, 'rsvp_yes', "I'll be there") + '</div>' +
+      (yes ? '<p class="done-note">Wonderful. See you there.</p>' : '');
   }
   function meetupCard(m) {
     return '<article class="card meetup" aria-labelledby="meet-' + esc(m.id) + '"><p class="kicker">' + icon('calendar', 'sm') + 'Team Lab Meetup</p>' +
