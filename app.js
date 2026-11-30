@@ -919,18 +919,19 @@
 
   // ----- Page 3: The Why -----
   function viewWhy() {
-    var why = latest('why'), tr = latest('try'), h = '';
-    if (why) {
-      h += whyCard(why, false);
-    } else {
-      h += '<article class="card why-card"><p class="kicker">' + icon('flame', 'sm') + 'The why</p><p class="empty">The why behind what we do will show here.</p></article>';
-    }
+    var why = latest('why'), tr = latest('try'), h = '<div class="why-pair">';
+    // This Week's Share on the left, The Why on the right (Tiffany 2026-11-30 9:41am: "side by side, the weekly share on the left and the Y on the right"); on a narrow phone they stack, Share on top.
     if (tr) {
       h += tryCard(tr, false);
     } else {
       h += '<article class="card try-card"><p class="kicker">' + icon('star', 'sm') + 'This Week\'s Share</p><p class="empty">This week\'s share will show here.</p></article>';
     }
-    return h;
+    if (why) {
+      h += whyCard(why, false);
+    } else {
+      h += '<article class="card why-card"><p class="kicker">' + icon('flame', 'sm') + 'The why</p><p class="empty">The why behind what we do will show here.</p></article>';
+    }
+    return h + '</div>';
   }
 
   function whyCard(why, ro) {

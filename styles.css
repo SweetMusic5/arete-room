@@ -347,3 +347,9 @@ textarea:focus, input:focus, select:focus { outline: none; border-color: var(--p
 .reply-body { margin: 4px 0 0; white-space: pre-line; overflow-wrap: anywhere; }
 .reply-box { margin-top: 6px; }
 .reply-box .lbl { margin-top: 6px; }
+
+/* The Why tab: This Week's Share left, The Why right (Tiffany 2026-11-30); stacked, Share first, on narrow phones */
+.why-pair { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
+.why-pair > .card { margin: 0; min-width: 0; }
+@media (min-width: 700px) { .why-pair { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 940px) { .why-pair { width: 880px; margin-left: calc(50% - 440px); } }   /* wider than the 560px page column on a computer, so each card has room */
