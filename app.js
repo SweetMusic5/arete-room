@@ -1237,7 +1237,7 @@
   }
   function postRow(p) {
     var L = S.lead, status;
-    var by = p.created_by ? ' by ' + p.created_by : ' from Harmonia';
+    var by = p.created_by ? ' by ' + p.created_by : ' from Pheme';
     if (p.status === 'draft') status = (p.kind === 'try' ? 'Suggestion' : 'Draft') + by + draftWhen(p);
     else if (p.status === 'leader_review') status = 'With the leadership team for a look' + draftWhen(p);
     else if (p.status === 'approved') status = 'Approved' + (p.approved_by ? ' by ' + p.approved_by : '') + ' · goes out ' + fmtShort(p.publish_at);
@@ -1297,7 +1297,7 @@
     if (!drafts.length) h += '<p class="empty">No drafts waiting.</p>';
     h += main.map(postRow).join('');
     if (tries.length) {
-      h += '<h2 class="section-title" id="try-pick-title">This Week\'s Share: pick one</h2><p class="section-sub">' + (tries.length > 1 ? 'Harmonia\'s suggestions. Picking one clears the others.' : 'Picking it puts it on The Why.') + '</p>' + tries.map(postRow).join('');
+      h += '<h2 class="section-title" id="try-pick-title">This Week\'s Share: pick one</h2><p class="section-sub">' + (tries.length > 1 ? 'Pheme\'s suggestions. Picking one clears the others.' : 'Picking it puts it on The Why.') + '</p>' + tries.map(postRow).join('');
     }
     var review = ps.filter(function (p) { return p.status === 'leader_review'; });
     if (review.length) {
@@ -1398,7 +1398,7 @@
           (L.confirm && L.confirm.id === open.id ? confirmBox(L.confirm, 'Close it') : '') : '') + '</article>';
     }
     M.polls.filter(function (p) { return p.status === 'draft'; }).forEach(function (d) {
-      h += '<article class="card poll-lead"><span class="pill plum">Draft' + (d.created_by ? ' by ' + esc(d.created_by) : ' from Harmonia') + '</span>' +
+      h += '<article class="card poll-lead"><span class="pill plum">Draft' + (d.created_by ? ' by ' + esc(d.created_by) : ' from Pheme') + '</span>' +
         (d.note ? '<p class="body-text">' + escLink(d.note) + '</p>' : '') +
         '<ul class="lines">' + d.options.map(function (o) { return '<li>' + esc(fmtWhen(o.starts_at)) + '</li>'; }).join('') + '</ul><div class="actions">' +
         (isApprover() ? '<button type="button" class="btn small primary" data-act="poll-open" data-id="' + d.id + '" id="pollopen-' + d.id + '"' + (open ? ' disabled' : '') + '>' + icon('check', 'sm') + '<span>Approve and open</span></button>' : '') +
