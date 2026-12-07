@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intention = Attention &middot; The Arete Room Learn shelf</title>
+<!-- Arete Room Learn shelf page, Athena for Pheme, 2026-12-07. This Week's Share as posted to the team, word for word. Held at v1. -->
+<style>
+:root{--plumd:#392D50;--plum:#5F4F82;--lav:#9684BC;--lavsoft:#EFEAF6;--lavline:#DED3EC;
+--gold:#B28C4A;--goldd:#967A3A;--beige:#F8F1E4;--ink:#3A3350;--mute:#7A7488;
+--sage:#4F6B48;--sagesoft:#E8F0E4;--gray:#F2F0F4;--cream:#FCFBF8;--card:#FFF;}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Calibri,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:720px;margin:0 auto;padding:24px 18px 48px;}
+.head{text-align:center;padding-bottom:12px;border-bottom:2px solid var(--gold);margin-bottom:16px;}
+.brand{font-family:Georgia,serif;font-style:italic;color:var(--plum);font-size:15px;letter-spacing:.4px;}
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--goldd);font-weight:700;margin-top:5px;}
+h1{font-family:Georgia,serif;font-style:italic;font-weight:600;color:var(--plum);font-size:34px;line-height:1.15;margin:6px 0 6px;}
+.stand{font-family:Georgia,serif;font-style:italic;color:var(--mute);font-size:16px;margin:0;}
+h2{font-family:Georgia,serif;font-weight:600;color:var(--plumd);font-size:23px;margin:4px 0 10px;}
+h3{font-size:16.5px;color:var(--plum);margin:14px 0 4px;}
+p{margin:0 0 11px;}
+ul,ol{margin:2px 0 12px;padding-left:22px;} li{margin:0 0 7px;}
+hr{border:0;border-top:1px solid var(--lavline);margin:26px 0 22px;}
+.callout{border-radius:12px;padding:12px 16px;margin:12px 0 14px;}
+.callout p:last-child{margin-bottom:0;}
+.lbl{display:block;font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin-bottom:5px;}
+.c-lav{background:var(--lavsoft);} .c-lav .lbl{color:var(--plum);}
+.c-beige{background:var(--beige);} .c-beige .lbl{color:var(--goldd);}
+.c-sage{background:var(--sagesoft);} .c-sage .lbl{color:var(--sage);}
+.c-gray{background:var(--gray);}
+.quote{font-family:Georgia,serif;font-style:italic;font-size:18px;color:var(--plum);}
+figure{margin:6px 0 16px;background:var(--card);border:1px solid var(--lavline);border-radius:14px;padding:12px 12px 8px;}
+figure svg{display:block;width:100%;height:auto;}
+figcaption{font-size:13.5px;color:var(--mute);text-align:center;margin-top:6px;font-style:italic;}
+.steps{counter-reset:s;list-style:none;padding-left:0;}
+.steps li{counter-increment:s;position:relative;padding-left:40px;margin-bottom:11px;}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:28px;height:28px;border-radius:50%;background:var(--plum);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;}
+.steps b{color:var(--plumd);}
+.organs{display:grid;grid-template-columns:1fr;gap:8px;margin:8px 0 14px;}
+.organ{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--lavline);border-radius:12px;padding:9px 13px;}
+.dot{flex:0 0 26px;height:26px;border-radius:50%;border:2px solid rgba(0,0,0,.12);}
+.organ .nm{font-weight:700;color:var(--plumd);}
+.organ .snd{margin-left:auto;font-family:Georgia,serif;font-style:italic;color:var(--plum);white-space:nowrap;}
+.when{display:grid;grid-template-columns:1fr;gap:9px;margin:8px 0 12px;}
+.w{background:var(--card);border:1px solid var(--lavline);border-radius:12px;padding:10px 14px;}
+.w h3{margin:0 0 3px;}
+.w p{margin:0;font-size:16px;}
+.ways{display:grid;grid-template-columns:1fr;gap:10px;margin:8px 0 12px;}
+.way{background:var(--card);border:1px solid var(--lavline);border-radius:12px;padding:10px 14px;}
+.way.first{background:var(--sagesoft);border-color:#cfdcc9;}
+.way h3{margin:0 0 3px;}
+.way.first h3{color:var(--sage);}
+.way p{margin:0;font-size:16px;}
+details{background:var(--card);border:1px solid var(--lavline);border-radius:12px;padding:9px 14px;margin:8px 0 12px;}
+details summary{cursor:pointer;font-weight:700;color:var(--plum);list-style:none;}
+details summary::-webkit-details-marker{display:none;}
+details summary::before{content:"+ ";color:var(--gold);font-weight:800;}
+details[open] summary::before{content:"\2212  ";}
+details[open] summary{margin-bottom:6px;}
+details p:last-child{margin-bottom:2px;}
+.actions{text-align:center;margin:18px 0 4px;}
+.btn{border:1px solid var(--plum);background:var(--plum);color:#fff;font-weight:600;font-size:14px;padding:9px 18px;border-radius:9px;cursor:pointer;font-family:inherit;}
+.legal{margin-top:18px;text-align:center;font-size:10.5px;line-height:1.45;color:var(--mute);}
+.legal .org{color:var(--plum);letter-spacing:.3px;margin-bottom:2px;}
+@media(min-width:700px){.when,.ways{grid-template-columns:1fr 1fr;} .way.first{grid-column:1 / -1;}}
+@page{size:letter;margin:0.45in 0.5in;}
+@media print{
+  body{background:#fff;font-size:11.5px;line-height:1.4;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .wrap{padding:0;max-width:100%;}
+  .actions{display:none;}
+  h1{font-size:26px;} h2{font-size:17px;} h3{font-size:12.5px;}
+  figure{max-width:78%;margin-left:auto;margin-right:auto;}
+  details{border:0;padding:2px 0;} details summary::before{content:"";}
+  details > *{display:block;}
+  .w p,.way p{font-size:11px;}
+  figure,.callout,.w,.way,.organ,details{break-inside:avoid;page-break-inside:avoid;}
+  .legal{font-size:7pt;margin-top:10px;}
+}
+</style></head>
+<body>
+<div class="wrap">
+
+  <div class="head">
+    <div class="brand">Lavender's &middot; Day Spa &amp; Wellness Club</div>
+    <div class="eyebrow">This Week's Share &middot; Monday, November 30, 2026</div>
+    <h1>Intention = Attention</h1>
+    <p class="stand">Whatever we keep our attention on is what grows</p>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 600 170" role="img" aria-label="Three arrows labeled head, heart and actions, all pointing the same way">
+      <rect x="0" y="0" width="600" height="170" fill="#FCFBF8"/>
+      <g font-family="Georgia,serif" font-style="italic" font-size="18" fill="#5F4F82">
+        <text x="30" y="42">Head</text><text x="30" y="92">Heart</text><text x="30" y="142">Actions</text>
+      </g>
+      <g stroke="#9684BC" stroke-width="5" stroke-linecap="round" fill="none">
+        <line x1="120" y1="36" x2="520" y2="36"/><line x1="120" y1="86" x2="520" y2="86"/><line x1="120" y1="136" x2="520" y2="136"/>
+      </g>
+      <g fill="#9684BC"><path d="M540 36 l-26 -13 v26z"/><path d="M540 86 l-26 -13 v26z"/><path d="M540 136 l-26 -13 v26z"/></g>
+    </svg>
+    <figcaption>Head, heart and actions pointing the same way.</figcaption>
+  </figure>
+
+  <p>Whatever we keep our attention on is what grows.</p>
+  <p>At Lavender&#x27;s, attention is the first thing we give. Before the table, the facial or the hyperbaric, a guest needs to be heard. So many people walk in who haven&#x27;t really been listened to anywhere else. When your attention is fully on the person in front of you (not the clock, not the next booking, not your phone), they feel it. That&#x27;s where healing starts.</p>
+  <p>It works the same way for us. When what we intend and where our attention goes line up, that&#x27;s the coherence we talk about with guests: head, heart and actions pointing the same way. It&#x27;s a lot less stressful to live that way.</p>
+  <p>December pulls our attention in a hundred directions. So this week:</p>
+  <ul>
+    <li>Pick one way you want to BE this week. Calm, present, kind, joyful. Your word, not ours.</li>
+    <li>Take time out of your day to check in with your intention for BEing, and with how well you&#x27;ve been keeping your attention on it and DOing it.</li>
+    <li>Two simple ways to come back when you notice your attention drifting:
+      <ul>
+        <li>Feet and breath. Feel your feet on the floor and take one slow breath, longer out than in.</li>
+        <li>Say your word. Quietly say your word to yourself, then bring your attention back to the person in front of you.</li>
+      </ul>
+    </li>
+  </ul>
+  <div class="callout c-sage"><p>Share your word with us in Talk to us if you&#x27;d like. We&#x27;d love to hear it.</p></div>
+
+  <div class="actions"><button class="btn" onclick="window.print()">Print this page</button></div>
+
+  <footer class="legal">
+    <div class="org">LAVENDERS DAY SPA MASSAGE AND WELLNESS CLUB &middot; SUITE 30 &middot; 623&middot;584&middot;6680 &middot; lavendersdayspas.com</div>
+    <div>For education only, not medical advice. Not meant to diagnose, treat, cure or prevent any disease. Talk with your healthcare provider before making changes. Prepared with AI help, signed off by our team. &middot; Intention = Attention &middot; Updated 30 November 2026</div>
+  </footer>
+</div>
+</body></html>
