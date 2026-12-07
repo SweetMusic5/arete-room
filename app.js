@@ -1158,13 +1158,17 @@
     Object.keys(names).forEach(function (k) { if (c[k]) bits.push(c[k] + ' ' + names[k]); });
     return bits.length ? '<p class="counts">' + esc(bits.join(' · ')) + '</p>' : '';
   }
-  // "How's your week?" on Tiffany's Posts: how many tapped, and the average only once 5 or more have (never names).
+  // "How's your week?" on Leadership > Posts: how many tapped, the average, and (2026-12-07, Tiffany: "show me ...
+  // when somebody taps and what number they tapped ... only for leaders") each name and number. Leaders only.
   function weekLine(p) {
-    var w = p.week;
+    var w = p.week, ppl = p.week_people || [];
     if (p.kind !== 'weekly' || p.status !== 'published' || !w || !w.count) return '';
-    var t = "How's your week: " + w.count + ' tapped';
-    t += w.average != null ? ' · average ' + Number(w.average).toFixed(1) + ' out of 5' : ' · the average shows once 5 have tapped';
-    return '<p class="counts week-sum" id="weeksum-' + esc(p.id) + '">' + esc(t) + '</p>';
+    var t = "How's your week: " + w.count + ' tapped', avg = w.average;
+    if (avg == null && ppl.length) { var sum = 0; ppl.forEach(function (x) { sum += x.score; }); avg = Math.round(sum / ppl.length * 10) / 10; }
+    t += avg != null ? ' · average ' + Number(avg).toFixed(1) + ' out of 5' : '';
+    var names = ppl.length ? '<p class="counts week-people" id="weekppl-' + esc(p.id) + '">' +
+      esc(ppl.map(function (x) { return x.name + ' ' + x.score; }).join(' · ')) + '</p>' : '';
+    return '<p class="counts week-sum" id="weeksum-' + esc(p.id) + '">' + esc(t) + '</p>' + names;
   }
   function isApprover() { return !!(S.me && S.me.approver); }
   function canEdit() { return isApprover(); }
@@ -2024,6 +2028,7 @@
       var o = pub(p, null); delete o.my_taps; delete o.my_week;
       o.status = p.status; o.created_at = p.created_at;
       o.week = p.kind === 'weekly' ? weekSummary(p.id) : null;
+      o.week_people = p.kind === 'weekly' ? db.weeks.filter(function (x) { return x.post === p.id; }).map(function (x) { var pe = person(x.person); return { name: pe ? pe.name : '?', score: x.score }; }) : null;
       o.created_by = p.created_by ? person(p.created_by).name : null;
       o.approved_by = p.approved_by ? person(p.approved_by).name : null;
       o.counts = {}; db.taps.forEach(function (t) { if (t.post === p.id) o.counts[t.kind] = (o.counts[t.kind] || 0) + 1; });
