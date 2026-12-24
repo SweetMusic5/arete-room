@@ -187,8 +187,10 @@
   // Earlier Weeklies (bottom of The Weekly): closed until tapped, loaded fresh each time it opens.
   function freshEarlier() { return { open: false, loading: false, list: null, openId: null }; }
   function startTab() {
-    try { var t = new URL(location.href).searchParams.get('tab'); return t === 'talk' || t === 'why' || t === 'learn' ? t : 'home'; } catch (e) { return 'home'; }
+    try { var t = new URL(location.href).searchParams.get('tab'); return t === 'talk' || t === 'why' || t === 'learn' || t === 'lead' ? t : 'home'; } catch (e) { return 'home'; }
   }
+  // A note alert opens Leadership > Notes (./?tab=lead, 2026-12-21). Only leaders have that tab: anyone else lands on The Weekly.
+  function startLead() { var l = freshLead(); if (startTab() === 'lead') l.sub = 'notes'; return l; }
   var S = {
     token: store.get('token'),
     key: null,
@@ -196,7 +198,7 @@
     posts: [],
     poll: null,
     leaders: [],
-    tab: startTab(),                      // every open starts at The Weekly (an alert can open Talk to us)
+    tab: startTab(),                      // every open starts at The Weekly (an alert can open Talk to us, or a leader's Notes)
     noteDraft: store.get('noteDraft', ''),
     noteSent: null,
     micHint: false,
@@ -214,7 +216,7 @@
     replies: null,                        // "Replies to you": my own notes that have a private reply (my_replies)
     newReplies: {},                       // reply ids shown as New on this visit to Talk to us
     repliesAll: false,
-    lead: freshLead()
+    lead: startLead()
   };
   store.del('noteTo');                    // "Who should see this?" is gone (2026-11-18): every note goes to the whole leadership team
 
@@ -1127,7 +1129,7 @@
   function replyBox(n) {
     var t = S.lead.replyText[n.id] || '';
     return '<div class="reply-box"><label class="lbl" for="replytext-' + n.id + '">' + esc(firstName(n.from)) + ' and the leaders who can see this note will see this</label>' +
-      '<textarea id="replytext-' + n.id + '" class="short" data-reply="' + n.id + '" maxlength="500">' + esc(t) + '</textarea>' +
+      '<textarea id="replytext-' + n.id + '" class="short" data-reply="' + n.id + '" maxlength="4000">' + esc(t) + '</textarea>' +
       '<div class="actions"><button type="button" class="btn small primary" data-act="reply-send" data-id="' + n.id + '" id="replysend-' + n.id + '">' + icon('send', 'sm') + '<span>Send</span></button>' +
       '<button type="button" class="btn small" data-act="reply-cancel" data-id="' + n.id + '" id="replycancel-' + n.id + '">Cancel</button></div></div>';
   }
@@ -1136,7 +1138,7 @@
     var ta = document.getElementById('replytext-' + id);
     var body = (ta ? ta.value : L.replyText[id] || '').trim();
     if (!body) { toast(FRIENDLY.empty_note); if (ta) ta.focus(); return; }
-    if (body.length > 500) { toast(FRIENDLY.too_long); if (ta) ta.focus(); return; }
+    if (body.length > 4000) { toast(FRIENDLY.too_long); if (ta) ta.focus(); return; }   // 4,000 like a note (2026-12-21; was 500)
     var btn = document.getElementById('replysend-' + id); if (btn) btn.disabled = true;
     var wasOpen = !n.handled_at, who = firstName(n.from);
     rpc('leader_reply', { p_token: S.token, p_note_id: id, p_body: body }).then(function (r) {
@@ -2179,7 +2181,7 @@
         if (n.from === me.id) throw new ApiError('not_for_yourself');
         if (person(n.from).removed) throw new ApiError('no_such_person');
         if (!b) throw new ApiError('empty_note');
-        if (b.length > 500) throw new ApiError('too_long');
+        if (b.length > 4000) throw new ApiError('too_long');
         var r = { id: uid(), note: n.id, from: me.id, body: b, created_at: new Date().toISOString(), seen_at: null };
         db.replies.push(r);
         if (!n.handled_at) { n.handled_at = r.created_at; n.handled_by = me.id; }
