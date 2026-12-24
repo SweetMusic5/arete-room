@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morning Clarity, Evening Clarity &middot; The Arete Room Learn shelf</title>
+<!-- Arete Room Learn shelf page, Athena (Marketing, Guests & Team), 2026-12-20, run athena-brief-shelf-20261220-0139. This Week's Share of Monday Dec 14 as posted to the team, word for word (the app text after the 12-13 7:05pm in-place change, Lavenders/Marketing_Guests_Team/team/drafts/2026-12-14-share-fix1-update.sql). Held at v1. -->
+<style>
+:root{--plumd:#392D50;--plum:#5F4F82;--lav:#9684BC;--lavsoft:#EFEAF6;--lavline:#DED3EC;
+--gold:#B28C4A;--goldd:#967A3A;--beige:#F8F1E4;--ink:#3A3350;--mute:#7A7488;
+--sage:#4F6B48;--sagesoft:#E8F0E4;--gray:#F2F0F4;--cream:#FCFBF8;--card:#FFF;}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Calibri,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:720px;margin:0 auto;padding:24px 18px 48px;}
+.head{text-align:center;padding-bottom:12px;border-bottom:2px solid var(--gold);margin-bottom:16px;}
+.brand{font-family:Georgia,serif;font-style:italic;color:var(--plum);font-size:15px;letter-spacing:.4px;}
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--goldd);font-weight:700;margin-top:5px;}
+h1{font-family:Georgia,serif;font-style:italic;font-weight:600;color:var(--plum);font-size:34px;line-height:1.15;margin:6px 0 6px;}
+.stand{font-family:Georgia,serif;font-style:italic;color:var(--mute);font-size:16px;margin:0;}
+h2{font-family:Georgia,serif;font-weight:600;color:var(--plumd);font-size:23px;margin:4px 0 10px;}
+h3{font-size:16.5px;color:var(--plum);margin:14px 0 4px;}
+p{margin:0 0 11px;}
+ul,ol{margin:2px 0 12px;padding-left:22px;} li{margin:0 0 7px;}
+hr{border:0;border-top:1px solid var(--lavline);margin:26px 0 22px;}
+.callout{border-radius:12px;padding:12px 16px;margin:12px 0 14px;}
+.callout p:last-child{margin-bottom:0;}
+.lbl{display:block;font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin-bottom:5px;}
+.c-lav{background:var(--lavsoft);} .c-lav .lbl{color:var(--plum);}
+.c-beige{background:var(--beige);} .c-beige .lbl{color:var(--goldd);}
+.c-sage{background:var(--sagesoft);} .c-sage .lbl{color:var(--sage);}
+.c-gray{background:var(--gray);}
+.quote{font-family:Georgia,serif;font-style:italic;font-size:18px;color:var(--plum);}
+figure{margin:6px 0 16px;background:var(--card);border:1px solid var(--lavline);border-radius:14px;padding:12px 12px 8px;}
+figure svg{display:block;width:100%;height:auto;}
+figcaption{font-size:13.5px;color:var(--mute);text-align:center;margin-top:6px;font-style:italic;}
+.steps{counter-reset:s;list-style:none;padding-left:0;}
+.steps li{counter-increment:s;position:relative;padding-left:40px;margin-bottom:11px;}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:28px;height:28px;border-radius:50%;background:var(--plum);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;}
+.steps b{color:var(--plumd);}
+.organs{display:grid;grid-template-columns:1fr;gap:8px;margin:8px 0 14px;}
+.organ{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--lavline);border-radius:12px;padding:9px 13px;}
+.dot{flex:0 0 26px;height:26px;border-radius:50%;border:2px solid rgba(0,0,0,.12);}
+.organ .nm{font-weight:700;color:var(--plumd);}
+.organ .snd{margin-left:auto;font-family:Georgia,serif;font-style:italic;color:var(--plum);white-space:nowrap;}
+.when{display:grid;grid-template-columns:1fr;gap:9px;margin:8px 0 12px;}
+.w{background:var(--card);border:1px solid var(--lavline);border-radius:12px;padding:10px 14px;}
+.w h3{margin:0 0 3px;}
+.w p{margin:0;font-size:16px;}
+.ways{display:grid;grid-template-columns:1fr;gap:10px;margin:8px 0 12px;}
+.way{background:var(--card);border:1px solid var(--lavline);border-radius:12px;padding:10px 14px;}
+.way.first{background:var(--sagesoft);border-color:#cfdcc9;}
+.way h3{margin:0 0 3px;}
+.way.first h3{color:var(--sage);}
+.way p{margin:0;font-size:16px;}
+details{background:var(--card);border:1px solid var(--lavline);border-radius:12px;padding:9px 14px;margin:8px 0 12px;}
+details summary{cursor:pointer;font-weight:700;color:var(--plum);list-style:none;}
+details summary::-webkit-details-marker{display:none;}
+details summary::before{content:"+ ";color:var(--gold);font-weight:800;}
+details[open] summary::before{content:"\2212  ";}
+details[open] summary{margin-bottom:6px;}
+details p:last-child{margin-bottom:2px;}
+.actions{text-align:center;margin:18px 0 4px;}
+.btn{border:1px solid var(--plum);background:var(--plum);color:#fff;font-weight:600;font-size:14px;padding:9px 18px;border-radius:9px;cursor:pointer;font-family:inherit;}
+.legal{margin-top:18px;text-align:center;font-size:10.5px;line-height:1.45;color:var(--mute);}
+.legal .org{color:var(--plum);letter-spacing:.3px;margin-bottom:2px;}
+@media(min-width:700px){.when,.ways{grid-template-columns:1fr 1fr;} .way.first{grid-column:1 / -1;}}
+@page{size:letter;margin:0.45in 0.5in;}
+@media print{
+  body{background:#fff;font-size:11.5px;line-height:1.4;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .wrap{padding:0;max-width:100%;}
+  .actions{display:none;}
+  h1{font-size:26px;} h2{font-size:17px;} h3{font-size:12.5px;}
+  figure{max-width:78%;margin-left:auto;margin-right:auto;}
+  details{border:0;padding:2px 0;} details summary::before{content:"";}
+  details > *{display:block;}
+  .w p,.way p{font-size:11px;}
+  figure,.callout,.w,.way,.organ,details{break-inside:avoid;page-break-inside:avoid;}
+  .legal{font-size:7pt;margin-top:10px;}
+}
+</style></head>
+<body>
+<div class="wrap">
+
+  <div class="head">
+    <div class="brand">Lavender's &middot; Day Spa &amp; Wellness Club</div>
+    <div class="eyebrow">This Week's Share &middot; Monday, December 14, 2026</div>
+    <h1>Morning Clarity, Evening Clarity</h1>
+    <p class="stand">A few short questions can frame a whole day</p>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 600 170" role="img" aria-label="A rising sun labeled morning, two questions, and a crescent moon labeled evening, three questions, joined by one line across the day">
+      <rect x="0" y="0" width="600" height="170" fill="#FCFBF8"/>
+      <line x1="60" y1="120" x2="540" y2="120" stroke="#DED3EC" stroke-width="3" stroke-linecap="round"/>
+      <path d="M90 120 a50 50 0 0 1 100 0z" fill="#B28C4A"/>
+      <g stroke="#B28C4A" stroke-width="4" stroke-linecap="round">
+        <line x1="140" y1="52" x2="140" y2="36"/><line x1="92" y1="72" x2="80" y2="60"/><line x1="188" y1="72" x2="200" y2="60"/>
+      </g>
+      <path d="M470 62 a36 36 0 1 0 36 52 a30 30 0 1 1 -36 -52z" fill="#5F4F82"/>
+      <g font-family="Georgia,serif" font-style="italic" font-size="18" fill="#5F4F82" text-anchor="middle">
+        <text x="140" y="152">Morning: two questions</text><text x="460" y="152">Evening: three questions</text>
+      </g>
+    </svg>
+    <figcaption>A minute at each end of the day.</figcaption>
+  </figure>
+
+  <p>A few short questions can frame a whole day.</p>
+  <p>In the morning: What is most important in my life? What do I need to do today to line up with it? Ask it with your head, your heart and your gut, and notice whether all three agree.</p>
+  <p>In the evening, on the drive home: What is most important in my life? How did I live my day? What did I learn?</p>
+  <p>It&#x27;s what we hope for every guest who walks in: knowing what matters most to them, and living a little closer to it each day. Nobody lines up perfectly every day. The evening questions are a quiet look back, a chance to learn something and start fresh tomorrow.</p>
+  <p>December is full. A minute at each end of the day keeps what matters most in front of us.</p>
+  <ul>
+    <li>Morning: one minute with the two morning questions.</li>
+    <li>Evening: one minute with the three evening questions.</li>
+    <li>If you like, jot your answers in your phone&#x27;s notes and read them back at the end of the week.</li>
+  </ul>
+  <div class="callout c-sage"><p>Share what you learned this week with us in Talk to us if you&#x27;d like. We&#x27;d love to hear it.</p></div>
+
+  <div class="actions"><button class="btn" onclick="window.print()">Print this page</button></div>
+
+  <footer class="legal">
+    <div class="org">LAVENDERS DAY SPA MASSAGE AND WELLNESS CLUB &middot; SUITE 30 &middot; 623&middot;584&middot;6680 &middot; lavendersdayspas.com</div>
+    <div>For education only, not medical advice. Not meant to diagnose, treat, cure or prevent any disease. Talk with your healthcare provider before making changes. Prepared with AI help, signed off by our team. &middot; Morning Clarity, Evening Clarity &middot; Updated 20 December 2026</div>
+  </footer>
+</div>
+</body></html>

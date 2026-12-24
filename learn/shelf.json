@@ -2,6 +2,12 @@
  "about": "The Learn shelf in The Arete Room. One guide per line, newest at the top. url is the guide's file in this learn/ folder.",
  "guides": [
   {
+   "title": "Morning Clarity, Evening Clarity",
+   "line": "Two questions in the morning and three on the drive home: a minute at each end of the day to keep what matters most in front of us.",
+   "url": "learn/morning-clarity-evening-clarity.html",
+   "added": "2026-12-20"
+  },
+  {
    "title": "What Gratitude Does",
    "line": "How gratitude balances your heart, lifts the people around you, and a 7-day challenge to feel it.",
    "url": "learn/what-gratitude-does.html",
