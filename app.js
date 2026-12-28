@@ -21,7 +21,7 @@
   var PUSH_LINE = 'Get a note on your phone every Monday when the new Weekly is out.';
   var KIND_NAMES = { weekly: 'The Weekly', why: 'The Why', try: "This Week's Share", meetup: 'Meetup' };
   var TRY_LABELS = ['Mental', 'Physical', 'Emotional', 'State'];
-  var WEEKLY_PARTS = [['heads_ups', 'Heads-ups'], ['reminders', 'Reminders'], ['asked_did', 'You asked, we did']];
+  var WEEKLY_PARTS = [['reminders', 'Reminders'], ['heads_ups', 'Heads-ups'], ['asked_did', 'You asked, we did']];
 
   // ------------------------------------------------------------------
   // Small helpers
@@ -1343,8 +1343,8 @@
     if (k === 'weekly') {
       h += field('title', 'Headline', inputF('title', 'text', f.title, ' maxlength="200"'));
       h += field('body', 'Our weekly in touch (one line each)', areaF('body', f.body, ' maxlength="8000"'), 'Start a line with "Shout-out:" to celebrate someone.');
-      h += field('heads_ups', 'Heads-ups (one per line)', areaF('heads_ups', f.heads_ups, ' maxlength="4000" class="short"'));
       h += field('reminders', 'Reminders (one per line)', areaF('reminders', f.reminders, ' maxlength="4000" class="short"'), 'Include what we agreed at the last meetup.');
+      h += field('heads_ups', 'Heads-ups (one per line)', areaF('heads_ups', f.heads_ups, ' maxlength="4000" class="short"'));
       h += field('asked_did', 'You asked, we did (one per line)', areaF('asked_did', f.asked_did, ' maxlength="4000" class="short"'), 'What came from the team\'s suggestions. No names.');
       h += field('image_url', 'Photo or drawing link (optional)', inputF('image_url', 'url', f.image_url, ' placeholder="https://"'));
     } else if (k === 'why') {
